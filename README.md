@@ -1,93 +1,111 @@
-# Tic-Tac-Toe
+# 井字遊戲 BDD 測試練習專案
 
+## 專案簡介
 
+這是一個用於學習和練習 **BDD（行為驅動開發）測試情境撰寫**的專案。專案基於經典的井字遊戲（Tic-Tac-Toe），提供完整的需求規格和測試範例，讓學習者能夠練習將業務需求轉換為 BDD 測試情境。
 
-## Getting started
+### 井字遊戲規則
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+兩位玩家（X 和 O）輪流在 3x3 的棋盤上放置標記，最先在橫排、豎排或對角線上連成一條線的玩家獲勝。如果棋盤填滿且無人獲勝，則為平局。
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 學習目標
 
-## Add your files
+通過本專案，你將能夠：
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+1. 理解 BDD 測試的基本概念和 Gherkin 語法
+2. 學習如何將業務需求轉換為可執行的測試情境
+3. 掌握使用 Given-When-Then 模式描述系統行為
+4. 練習撰寫清晰、可維護的測試場景
+5. 了解如何使用 Rule 和 Example 組織測試情境
+
+## 專案結構
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.athena.com.tw/bacchus/backend/tic-tac-toe.git
-git branch -M main
-git push -uf origin main
+tic-tac-toe/
+├── README.md                  # 專案說明（本檔案）
+├── requirement.md             # 需求規格文件
+├── spec/
+│   └── features/             # BDD 測試情境（.feature 檔案）
+│       ├── 開始遊戲.feature
+│       └── 佔據格子.feature
+└── src/                      # 實作程式碼（待開發）
 ```
 
-## Integrate with your tools
+## BDD 測試基礎
 
-- [ ] [Set up project integrations](https://gitlab.athena.com.tw/bacchus/backend/tic-tac-toe/-/settings/integrations)
+### 什麼是 BDD？
 
-## Collaborate with your team
+BDD（Behavior-Driven Development）是一種軟體開發方法，強調通過具體範例來描述系統行為，讓開發團隊、測試人員和業務人員能夠使用共同語言溝通。
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### Gherkin 語法
 
-## Test and Deploy
+BDD 測試通常使用 Gherkin 語言撰寫，包含以下關鍵字：
 
-Use the built-in continuous integration in GitLab.
+- **Feature**: 描述功能特性
+- **Rule**: 描述業務規則
+- **Example/Scenario**: 具體的測試場景
+- **Given**: 初始條件（前置狀態）
+- **When**: 執行動作（觸發事件）
+- **Then**: 預期結果（驗證狀態）
+- **And**: 補充說明
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### 範例
 
-***
+```gherkin
+Feature: 開始遊戲
+  使用者開始一場新的井字遊戲
 
-# Editing this README
+  Rule: 玩家順序以隨機方式決定
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+    Example: 先手玩家為 X
+      When 開始遊戲
+      Then 當前玩家為 X
+      And 遊戲尚未結束
+```
 
-## Suggestions for a good README
+## 如何開始練習
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 步驟 1：閱讀需求文件
 
-## Name
-Choose a self-explaining name for your project.
+首先閱讀 `requirement.md`，了解井字遊戲的完整業務規則。
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### 步驟 2：練習撰寫測試情境
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+你可以選擇以下練習方式：
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+1. **新增現有情境**：新增測試案例
+2**新增功能特性**：根據新需求創建新的 .feature 檔案
+3**實作程式碼**：根據測試情境實作遊戲邏輯（TDD 方式）
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### 步驟 3：驗證測試情境品質
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+好的 BDD 測試情境應該具備：
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- **可讀性**：非技術人員也能理解
+- **獨立性**：每個測試場景互不依賴
+- **完整性**：涵蓋正常流程和異常情況
+- **可維護性**：易於修改和擴展
+- **明確性**：Given-When-Then 結構清晰
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## 進階練習
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+1. **邊界條件測試**：思考並撰寫邊界情況的測試（例如：已結束的遊戲、無效輸入等）
+2. **錯誤處理**：添加錯誤情境的測試（例如：非當前玩家嘗試佔據格子）
+3. **整合測試**：撰寫完整遊戲流程的端對端測試
+4. **資料表驅動**：使用 Scenario Outline 和 Examples 表格簡化重複測試
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 參考資源
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- [Cucumber 官方文件](https://cucumber.io/docs/gherkin/)
+- [BDD 最佳實踐](https://cucumber.io/docs/bdd/)
+- [Gherkin 語法參考](https://cucumber.io/docs/gherkin/reference/)
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## 開發流程建議
 
-## License
-For open source projects, say how it is licensed.
+本專案適合使用 **TDD/BDD** 開發流程：
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. 閱讀需求 → 撰寫 BDD 測試情境
+2. 執行測試 → 測試失敗（紅燈）
+3. 撰寫程式碼 → 讓測試通過（綠燈）
+4. 重構程式碼 → 保持測試通過
+5. 重複以上步驟
